@@ -50,14 +50,24 @@ and the one-command local stack.
 ## Try it
 
 The dashboard and the viewer each run alone in **mock mode**, playing a recorded event fixture — no
-backend needed:
+backend needed. Run either line from an empty folder:
 
 ```bash
-gh repo clone mrt3d-sim/viewer && cd viewer
-pnpm install && pnpm dev:mock   # http://localhost:5174
+gh repo clone mrt3d-sim/viewer && cd viewer && pnpm install && pnpm dev:mock        # http://localhost:5174
+gh repo clone mrt3d-sim/dashboard && cd dashboard && pnpm install && pnpm dev:mock  # http://localhost:5173
 ```
 
-Same for `dashboard` (http://localhost:5173). Each repo's README has its own setup notes.
+Without the `assets` repo the viewer shows a placeholder scene (simple boxes). For the real station
+models, clone `assets` next to `viewer` and pull its LFS files before starting the viewer:
+
+```bash
+gh repo clone mrt3d-sim/assets   # in the folder that holds viewer/
+git lfs install                  # once per machine
+cd assets && git lfs pull
+```
+
+The viewer serves `../assets/dist` at `/assets` (set `ASSETS_DIR` to use another folder). Each
+repo's README and `SETUP.md` have the full setup notes.
 
 ## Principles
 
