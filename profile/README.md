@@ -11,7 +11,7 @@ Simulation recording
 
 ## What it is
 
-MRT3D Sim simulates a day at Bundaran HI Bank Jakarta station. Trains run on both platforms to the
+MRT3D Sim simulates a day at Bundaran HI station. Trains run on both platforms to the
 public timetable, crowds build up at peak hours, and escalators, lifts and incidents are tracked.
 The 3D viewer shows the station from the street and entrances down to the platforms and inside the
 trains, with the light following the simulated time of day. The dashboard is the control room view:
@@ -27,7 +27,7 @@ station, with demo controls. Both read one simulated world, so they always agree
 | Phase | Scope | State |
 |---|---|---|
 | 0 | Research, BRD, PRD, architecture, design system, repo skeletons | ✅ Done |
-| 1 | **Bundaran HI Bank Jakarta** (underground terminus): station, street and entrances, train interiors, time of day, dashboard with line overview | ✅ Done |
+| 1 | **Bundaran HI** (underground terminus): station, street and entrances, train interiors, time of day, dashboard with line overview | ✅ Done |
 | 2 | Dukuh Atas BNI (interchange) | Parked |
 | 3 | Full North–South line with drill-down into stations | Parked |
 
@@ -56,7 +56,7 @@ flowchart LR
 | [simulator](https://github.com/mrt3d-sim/simulator) | Go | Tick-based station world: trains, crowds, facilities, incidents, time acceleration |
 | [api](https://github.com/mrt3d-sim/api) | Go + Gin, PostgreSQL | REST, WebSocket live stream, control commands, alert history, replay mode |
 | [web](https://github.com/mrt3d-sim/web) | Astro | Static landing page (ID/EN): what and why, architecture, station facts with sources |
-| [api-docs](https://github.com/mrt3d-sim/api-docs) | Astro Starlight + Scalar | REST (OpenAPI) and event (AsyncAPI) reference |
+| [api-docs](https://github.com/mrt3d-sim/api-docs) | Astro Starlight + Scalar | REST (OpenAPI) and event (AsyncAPI) reference, in Indonesian and English |
 | [dashboard](https://github.com/mrt3d-sim/dashboard) | React + Vite | Ops panel: line overview, headway, platform load, facilities, alerts, demo controls |
 | [viewer](https://github.com/mrt3d-sim/viewer) | React + Vite + React Three Fiber | 3D station: street and entrances, trains with interiors, crowds, time of day, popups, incidents, cutaway overview |
 | [assets](https://github.com/mrt3d-sim/assets) | Headless Blender scripts + gltf-transform | Scripted station shell, Tripo3D props, Lottie splash, asset manifest |
