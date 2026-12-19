@@ -11,7 +11,7 @@ Product decisions, design and review are by the owner; most of the code was writ
 
 ![MRT3D Sim — simulated Bundaran HI station, 3D view](https://raw.githubusercontent.com/mrt3d-sim/viewer/main/docs/media/demo-light.gif)
 
-Simulation recording
+*Simulation recording: a train arrives, an escalator goes out of service, and the dashboard alert leads to it in 3D.*
 
 ## What it is
 
@@ -24,7 +24,7 @@ station, with demo controls. Both read one simulated world, so they always agree
 
 | Dashboard, station view (light) | Dashboard, all-stations view (dark) |
 | --- | --- |
-| ![Dashboard station view in light theme: KPI cards, track-occupancy chart, alerts, platform table and simulation controls](https://raw.githubusercontent.com/mrt3d-sim/dashboard/main/docs/media/station-light-en.png) | ![Dashboard all-stations view in dark theme: North–South line map with Bundaran HI simulated, station summary and alerts](https://raw.githubusercontent.com/mrt3d-sim/dashboard/main/docs/media/network-dark-en.png) |
+| ![Dashboard station view in light theme: 19 of 20 facilities in service, an escalator alert with the Show in 3D link, track occupancy, platform table and simulation controls](https://raw.githubusercontent.com/mrt3d-sim/dashboard/main/docs/media/station-light-en.png) | ![Dashboard all-stations view in dark theme: North–South line map with Bundaran HI simulated, station summary and the active escalator alert](https://raw.githubusercontent.com/mrt3d-sim/dashboard/main/docs/media/network-dark-en.png) |
 
 ## Status
 
