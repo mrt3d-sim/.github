@@ -37,22 +37,40 @@ station, with demo controls. Both read one simulated world, so they always agree
 ## How it fits together
 
 ```mermaid
-flowchart LR
-  SIM["simulator<br/>Go"] -- "events" --> MQ[("RabbitMQ")]
-  MQ --> API["api<br/>Go + Gin"]
-  API -- "commands" --> MQ
-  MQ -- "commands" --> SIM
-  API --- DB[("PostgreSQL")]
-  API <-- "WebSocket + REST" --> DASH["dashboard<br/>React + Vite"]
-  API <-- "WebSocket + REST" --> VIEW["viewer<br/>React Three Fiber"]
+flowchart TB
+  %% The order of the lines sets the layout; render after a change.
+  MQ[("RabbitMQ")]
+  ASSETS["assets<br/>scripted 3D pipeline"]
+  DOCS["api-docs<br/>Astro Starlight + Scalar"]
+  DB[("PostgreSQL")]
+  SIM["simulator<br/>Go"]
+  CMS["cms<br/>Rust: Axum + Leptos"]
+  DASH["dashboard<br/>React + Vite"]
+  VIEW["viewer<br/>React Three Fiber"]
+  WEB["web<br/>Astro, static"]
+  PLAT["platform (private)<br/>contracts"]
+  AUTH["auth<br/>Rust: Axum + tonic"]
+  API["api<br/>Go + Gin"]
+  CMS --- DB
+  AUTH -- "account events" --> MQ
   DASH -. "3D deep link" .-> VIEW
-  CMS["cms<br/>Rust: Axum + Leptos"] --- DB
-  CMS -- "publish: content bundle,<br/>commit via GitHub" --> WEB["web<br/>Astro, static"]
+  API --- DB
+  AUTH --- DB
+  CMS -- "publish: content bundle,<br/>commit via GitHub" --> WEB
+  MQ <-- "events, commands" --> API
+  WEB -. "links" .-> DOCS
+  API <-- "WebSocket + REST" --> VIEW
+  SIM <-- "events, commands" --> MQ
+  PLAT -. "OpenAPI / AsyncAPI" .-> DOCS
+  MQ -- "account events" --> CMS
+  API -- "public keys" --> AUTH
   WEB -. "links" .-> DASH
+  DASH -- "sign in" --> AUTH
+  VIEW -- "sign in" --> AUTH
+  ASSETS -. "glTF" .-> VIEW
   WEB -. "links" .-> VIEW
-  WEB -. "links" .-> DOCS["api-docs<br/>Astro Starlight + Scalar"]
-  PLAT["platform (private)<br/>contracts"] -. "OpenAPI / AsyncAPI" .-> DOCS
-  ASSETS["assets<br/>scripted 3D pipeline"] -. "glTF" .-> VIEW
+  API <-- "WebSocket + REST" --> DASH
+  CMS -- "accounts (gRPC),<br/>public keys" --> AUTH
 ```
 
 ## Repositories
@@ -63,7 +81,8 @@ flowchart LR
 | [api](https://github.com/mrt3d-sim/api) | Go + Gin, PostgreSQL | REST, WebSocket live stream, control commands, alert history, replay mode |
 | [web](https://github.com/mrt3d-sim/web) | Astro | Static landing page (ID/EN): what and why, architecture, station facts with sources; texts and facts are a file that `cms` commits |
 | [cms](https://github.com/mrt3d-sim/cms) | Rust: Axum + Leptos, PostgreSQL | Content service for the landing page: texts and station facts in Indonesian and English, with drafts, checks, releases and an admin interface; publishing commits them to `web` |
-| [api-docs](https://github.com/mrt3d-sim/api-docs) | Astro Starlight + Scalar | REST (OpenAPI) and event (AsyncAPI) reference, and the content API of `cms`, in Indonesian and English |
+| [auth](https://github.com/mrt3d-sim/auth) | Rust: Axum + tonic, PostgreSQL | Identity service: one sign-in for every app, roles and permissions, signed tokens; accounts are managed in the admin of `cms`, over gRPC |
+| [api-docs](https://github.com/mrt3d-sim/api-docs) | Astro Starlight + Scalar | REST (OpenAPI), event (AsyncAPI) and gRPC reference of `api`, `cms` and `auth`, in Indonesian and English |
 | [dashboard](https://github.com/mrt3d-sim/dashboard) | React + Vite | Ops panel: line overview, headway, platform load, facilities, alerts, demo controls |
 | [viewer](https://github.com/mrt3d-sim/viewer) | React + Vite + React Three Fiber | 3D station: street and entrances, trains with interiors, crowds, time of day, popups, incidents, cutaway overview |
 | [assets](https://github.com/mrt3d-sim/assets) | Headless Blender scripts + gltf-transform | Scripted station shell, Tripo3D props, Lottie splash, asset manifest |
@@ -95,9 +114,12 @@ GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/mrt3d-sim/assets && cd assets
 The viewer serves `../assets/dist` at `/assets` (set `ASSETS_DIR` to use another folder). Each
 repo's README and `SETUP.md` have the full setup notes.
 
+In the full stack everybody can watch, but the live controls need sign-in. A visitor can play a recording in the
+dashboard instead, with controls of its own.
+
 ## Principles
 
-- One main framework per repo; Go only in `simulator` and `api`, Rust only in `cms`.
+- One main framework per repo; Go in `simulator` and `api`, Rust in `cms` and `auth`.
 - Public data only; no credentials or internal systems, ever.
 - Contract-first: contracts change first, consumers follow.
 - Every phase ends in something you can demo in three minutes.
