@@ -39,38 +39,38 @@ station, with demo controls. Both read one simulated world, so they always agree
 ```mermaid
 flowchart TB
   %% The order of the lines sets the layout; render after a change.
+  AUTH["auth<br/>Rust: Axum + tonic"]
+  PLAT["platform (private)<br/>contracts"]
+  WEB["web<br/>Astro, static"]
+  DB[("PostgreSQL")]
+  API["api<br/>Go + Gin"]
+  DASH["dashboard<br/>React + Vite"]
+  SIM["simulator<br/>Go"]
+  VIEW["viewer<br/>React Three Fiber"]
+  DOCS["api-docs<br/>Astro Starlight + Scalar"]
   MQ[("RabbitMQ")]
   ASSETS["assets<br/>scripted 3D pipeline"]
-  DOCS["api-docs<br/>Astro Starlight + Scalar"]
-  DB[("PostgreSQL")]
-  SIM["simulator<br/>Go"]
   CMS["cms<br/>Rust: Axum + Leptos"]
-  DASH["dashboard<br/>React + Vite"]
-  VIEW["viewer<br/>React Three Fiber"]
-  WEB["web<br/>Astro, static"]
-  PLAT["platform (private)<br/>contracts"]
-  AUTH["auth<br/>Rust: Axum + tonic"]
-  API["api<br/>Go + Gin"]
-  CMS --- DB
-  AUTH -- "account events" --> MQ
-  DASH -. "3D deep link" .-> VIEW
-  API --- DB
-  AUTH --- DB
-  CMS -- "publish: content bundle,<br/>commit via GitHub" --> WEB
-  MQ <-- "events, commands" --> API
-  WEB -. "links" .-> DOCS
-  API <-- "WebSocket + REST" --> VIEW
-  SIM <-- "events, commands" --> MQ
-  PLAT -. "OpenAPI / AsyncAPI" .-> DOCS
-  MQ -- "account events" --> CMS
-  API -- "public keys" --> AUTH
-  WEB -. "links" .-> DASH
-  DASH -- "sign in" --> AUTH
-  VIEW -- "sign in" --> AUTH
-  ASSETS -. "glTF" .-> VIEW
-  WEB -. "links" .-> VIEW
-  API <-- "WebSocket + REST" --> DASH
   CMS -- "accounts (gRPC),<br/>public keys" --> AUTH
+  VIEW -- "sign in" --> AUTH
+  WEB -. "links" .-> DOCS
+  CMS --- DB
+  SIM <-- "events, commands" --> MQ
+  API <-- "WebSocket + REST" --> VIEW
+  ASSETS -. "glTF" .-> VIEW
+  CMS -- "publish: content bundle,<br/>commit via GitHub" --> WEB
+  WEB -. "links" .-> DASH
+  API <-- "WebSocket + REST" --> DASH
+  API -- "public keys" --> AUTH
+  DASH -- "sign in" --> AUTH
+  MQ -- "account events" --> CMS
+  PLAT -. "OpenAPI / AsyncAPI" .-> DOCS
+  WEB -. "links" .-> VIEW
+  MQ <-- "events, commands" --> API
+  DASH -. "3D deep link" .-> VIEW
+  AUTH --- DB
+  AUTH -- "account events" --> MQ
+  API --- DB
 ```
 
 ## Repositories
