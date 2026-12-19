@@ -80,12 +80,13 @@ git clone https://github.com/mrt3d-sim/dashboard && cd dashboard && pnpm install
 ```
 
 Without the `assets` repo the viewer shows a placeholder scene (simple boxes). For the real station
-models, clone `assets` next to `viewer` and pull its LFS files before starting the viewer:
+models, clone `assets` next to `viewer` and pull its built files (`dist/`, about 25 MB) before starting
+the viewer:
 
 ```bash
-git lfs install                                   # once per machine
-git clone https://github.com/mrt3d-sim/assets     # in the folder that holds viewer/
-cd assets && git lfs pull
+git lfs install   # once per machine
+# in the folder that holds viewer/
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/mrt3d-sim/assets && cd assets && git lfs pull -I "dist/**"
 ```
 
 The viewer serves `../assets/dist` at `/assets` (set `ASSETS_DIR` to use another folder). Each
