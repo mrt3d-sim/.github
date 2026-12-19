@@ -28,7 +28,7 @@ station, with demo controls. Both read one simulated world, so they always agree
 |---|---|---|
 | 0 | Research, BRD, PRD, architecture, design system, repo skeletons | ✅ Done |
 | 1 | **Bundaran HI** (underground terminus): station, street and entrances, train interiors, time of day, dashboard with line overview | ✅ Done |
-| 2 | Dukuh Atas BNI (interchange) | Parked |
+| 2 | Dukuh Atas (interchange) | Parked |
 | 3 | Full North–South line with drill-down into stations | Parked |
 
 ## How it fits together
