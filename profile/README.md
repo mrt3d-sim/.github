@@ -38,18 +38,21 @@ station, with demo controls. Both read one simulated world, so they always agree
 
 ```mermaid
 flowchart LR
-  SIM[simulator<br/>Go] -- events --> MQ[(RabbitMQ)]
-  MQ --> API[api<br/>Go + Gin]
-  API -- commands --> MQ
-  MQ -- commands --> SIM
-  API --- DB[(PostgreSQL)]
-  API -- WebSocket + one REST call --> VIEW[viewer<br/>React Three Fiber]
-  API -- REST + WebSocket --> DASH[dashboard<br/>React + Vite]
-  DASH -. 3D deep link .-> VIEW
-  WEB[web<br/>Astro, static] -. links .-> DASH
-  WEB -. links .-> VIEW
-  WEB -. links .-> DOCS[api-docs<br/>Astro Starlight]
-  ASSETS[assets<br/>scripted 3D pipeline] -. glTF .-> VIEW
+  SIM["simulator<br/>Go"] -- "events" --> MQ[("RabbitMQ")]
+  MQ --> API["api<br/>Go + Gin"]
+  API -- "commands" --> MQ
+  MQ -- "commands" --> SIM
+  API --- DB[("PostgreSQL")]
+  API <-- "WebSocket + REST" --> DASH["dashboard<br/>React + Vite"]
+  API <-- "WebSocket + REST" --> VIEW["viewer<br/>React Three Fiber"]
+  DASH -. "3D deep link" .-> VIEW
+  CMS["cms<br/>Rust: Axum + Leptos"] --- DB
+  CMS -- "publish: content bundle,<br/>commit via GitHub" --> WEB["web<br/>Astro, static"]
+  WEB -. "links" .-> DASH
+  WEB -. "links" .-> VIEW
+  WEB -. "links" .-> DOCS["api-docs<br/>Astro Starlight + Scalar"]
+  PLAT["platform (private)<br/>contracts"] -. "OpenAPI / AsyncAPI" .-> DOCS
+  ASSETS["assets<br/>scripted 3D pipeline"] -. "glTF" .-> VIEW
 ```
 
 ## Repositories
@@ -58,8 +61,9 @@ flowchart LR
 |---|---|---|
 | [simulator](https://github.com/mrt3d-sim/simulator) | Go | Tick-based station world: trains, crowds, facilities, incidents, time acceleration |
 | [api](https://github.com/mrt3d-sim/api) | Go + Gin, PostgreSQL | REST, WebSocket live stream, control commands, alert history, replay mode |
-| [web](https://github.com/mrt3d-sim/web) | Astro | Static landing page (ID/EN): what and why, architecture, station facts with sources |
-| [api-docs](https://github.com/mrt3d-sim/api-docs) | Astro Starlight + Scalar | REST (OpenAPI) and event (AsyncAPI) reference, in Indonesian and English |
+| [web](https://github.com/mrt3d-sim/web) | Astro | Static landing page (ID/EN): what and why, architecture, station facts with sources; texts and facts are a file that `cms` commits |
+| [cms](https://github.com/mrt3d-sim/cms) | Rust: Axum + Leptos, PostgreSQL | Content service for the landing page: texts and station facts in Indonesian and English, with drafts, checks, releases and an admin interface; publishing commits them to `web` |
+| [api-docs](https://github.com/mrt3d-sim/api-docs) | Astro Starlight + Scalar | REST (OpenAPI) and event (AsyncAPI) reference, and the content API of `cms`, in Indonesian and English |
 | [dashboard](https://github.com/mrt3d-sim/dashboard) | React + Vite | Ops panel: line overview, headway, platform load, facilities, alerts, demo controls |
 | [viewer](https://github.com/mrt3d-sim/viewer) | React + Vite + React Three Fiber | 3D station: street and entrances, trains with interiors, crowds, time of day, popups, incidents, cutaway overview |
 | [assets](https://github.com/mrt3d-sim/assets) | Headless Blender scripts + gltf-transform | Scripted station shell, Tripo3D props, Lottie splash, asset manifest |
@@ -93,7 +97,7 @@ repo's README and `SETUP.md` have the full setup notes.
 
 ## Principles
 
-- One main framework per repo; Go only in `simulator` and `api`.
+- One main framework per repo; Go only in `simulator` and `api`, Rust only in `cms`.
 - Public data only; no credentials or internal systems, ever.
 - Contract-first: contracts change first, consumers follow.
 - Every phase ends in something you can demo in three minutes.
