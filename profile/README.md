@@ -5,6 +5,10 @@ A browser-based 3D simulation of an MRT Jakarta station with a live operations d
 > **Concept/demo — not an official MRT Jakarta product; data simulated.**
 > Konsep/demo — bukan produk resmi MRT Jakarta; data disimulasikan.
 
+Built by Dida Patria · [github.com/didapatria](https://github.com/didapatria)
+
+Product decisions, design and review are by the owner; most of the code was written with AI coding agents (Claude Code).
+
 ![MRT3D Sim — simulated Bundaran HI station, 3D view](https://raw.githubusercontent.com/mrt3d-sim/viewer/main/docs/media/demo-light.gif)
 
 Simulation recording
