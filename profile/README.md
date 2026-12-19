@@ -2,8 +2,7 @@
 
 A browser-based 3D simulation of an MRT Jakarta station with a live operations dashboard.
 
-> **Concept/demo — not an official MRT Jakarta product; data simulated.**
-> Konsep/demo — bukan produk resmi MRT Jakarta; data disimulasikan.
+> **Concept/demo — not an official MRT Jakarta product. All operational data is simulated.**
 
 Built by Dida Patria · [github.com/didapatria](https://github.com/didapatria)
 
