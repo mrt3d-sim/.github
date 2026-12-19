@@ -52,7 +52,7 @@ flowchart TB
   ASSETS["assets<br/>scripted 3D pipeline"]
   CMS["cms<br/>Rust: Axum + Leptos"]
   CMS -- "accounts (gRPC),<br/>public keys" --> AUTH
-  VIEW -- "sign in" --> AUTH
+  VIEW -- "reads the session" --> AUTH
   WEB -. "links" .-> DOCS
   CMS --- DB
   SIM <-- "events, commands" --> MQ
@@ -66,6 +66,7 @@ flowchart TB
   MQ -- "account events" --> CMS
   PLAT -. "OpenAPI / AsyncAPI" .-> DOCS
   WEB -. "links" .-> VIEW
+  WEB -. "links" .-> CMS
   MQ <-- "events, commands" --> API
   DASH -. "3D deep link" .-> VIEW
   AUTH --- DB
@@ -79,9 +80,9 @@ flowchart TB
 |---|---|---|
 | [simulator](https://github.com/mrt3d-sim/simulator) | Go | Tick-based station world: trains, crowds, facilities, incidents, time acceleration |
 | [api](https://github.com/mrt3d-sim/api) | Go + Gin, PostgreSQL | REST, WebSocket live stream, control commands, alert history, replay mode |
-| [web](https://github.com/mrt3d-sim/web) | Astro | Static landing page (ID/EN): what and why, architecture, station facts with sources; texts and facts are a file that `cms` commits |
-| [cms](https://github.com/mrt3d-sim/cms) | Rust: Axum + Leptos, PostgreSQL | Content service for the landing page: texts and station facts in Indonesian and English, with drafts, checks, releases and an admin interface; publishing commits them to `web` |
-| [auth](https://github.com/mrt3d-sim/auth) | Rust: Axum + tonic, PostgreSQL | Identity service: one sign-in for every app, roles and permissions, signed tokens; accounts are managed in the admin of `cms`, over gRPC |
+| [web](https://github.com/mrt3d-sim/web) | Astro | Static landing page (ID/EN): what and why, architecture, station facts with sources; its content is a file that `cms` commits |
+| [cms](https://github.com/mrt3d-sim/cms) | Rust: Axum + Leptos, PostgreSQL | Content service for the landing page: texts, navigation, footer and station facts in Indonesian and English, with drafts, checks, releases and an admin interface; publishing commits them to `web` |
+| [auth](https://github.com/mrt3d-sim/auth) | Rust: Axum + tonic, PostgreSQL | Identity service: one sign-in for the dashboard and the admin, roles and permissions, signed tokens; accounts are managed in the admin of `cms`, over gRPC |
 | [api-docs](https://github.com/mrt3d-sim/api-docs) | Astro Starlight + Scalar | REST (OpenAPI), event (AsyncAPI) and gRPC reference of `api`, `cms` and `auth`, in Indonesian and English |
 | [dashboard](https://github.com/mrt3d-sim/dashboard) | React + Vite | Ops panel: line overview, headway, platform load, facilities, alerts, demo controls |
 | [viewer](https://github.com/mrt3d-sim/viewer) | React + Vite + React Three Fiber | 3D station: street and entrances, trains with interiors, crowds, time of day, popups, incidents, cutaway overview |
@@ -114,8 +115,8 @@ GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/mrt3d-sim/assets && cd assets
 The viewer serves `../assets/dist` at `/assets` (set `ASSETS_DIR` to use another folder). Each
 repo's README and `SETUP.md` have the full setup notes.
 
-In the full stack everybody can watch, but the live controls need sign-in. A visitor can play a recording in the
-dashboard instead, with controls of its own.
+In the full stack everybody can watch. Only the apps where you can change something, the dashboard and the admin, have a
+sign-in. A visitor can play a recording in the dashboard instead, with controls of its own.
 
 ## Principles
 
