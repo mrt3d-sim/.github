@@ -44,7 +44,7 @@ flowchart LR
   API -- commands --> MQ
   MQ -- commands --> SIM
   API --- DB[(PostgreSQL)]
-  API -- WebSocket --> VIEW[viewer<br/>React Three Fiber]
+  API -- WebSocket + one REST call --> VIEW[viewer<br/>React Three Fiber]
   API -- REST + WebSocket --> DASH[dashboard<br/>React + Vite]
   DASH -. 3D deep link .-> VIEW
   WEB[web<br/>Astro, static] -. links .-> DASH
@@ -70,8 +70,9 @@ and the one-command local stack (`make up`).
 
 ## Try it
 
-The dashboard and the viewer each run alone in **mock mode**, playing a recorded day — no backend
-needed. You need Git, Node 24+ and pnpm. Run either line from an empty folder:
+The dashboard and the viewer each run alone in **mock mode**, playing a recording of the
+morning peak — no backend needed. You need Git, pnpm and Node 24 or newer; `.nvmrc` pins 26. Run
+either line from an empty folder:
 
 ```bash
 git clone https://github.com/mrt3d-sim/viewer && cd viewer && pnpm install && pnpm dev:mock        # http://localhost:5174
@@ -88,7 +89,7 @@ cd assets && git lfs pull
 ```
 
 The viewer serves `../assets/dist` at `/assets` (set `ASSETS_DIR` to use another folder). Each
-repo's README has the full setup notes.
+repo's README and `SETUP.md` have the full setup notes.
 
 ## Principles
 
