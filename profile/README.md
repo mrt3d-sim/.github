@@ -19,11 +19,16 @@ public timetable, crowds build up at peak hours, and escalators, lifts and incid
 The 3D viewer shows the station from the street and entrances down to the platforms and inside the
 trains, with the light following the simulated time of day. The dashboard is the control room view:
 an overview of the North–South line, then headway, platform load, facilities and alerts for the
-station, with demo controls. Both read one simulated world, so they always agree.
+station. A signed-in operator can control the simulation; everybody else watches live or plays a
+recording. Both apps read one simulated world, so they always agree.
 
 | Dashboard, station view (light) | Dashboard, all-stations view (dark) |
 | --- | --- |
 | ![Dashboard station view in light theme: 19 of 20 facilities in service, an escalator alert with the Show in 3D link, track occupancy, platform table and simulation controls](https://raw.githubusercontent.com/mrt3d-sim/dashboard/main/docs/media/station-light-en.png) | ![Dashboard all-stations view in dark theme: North–South line map with Bundaran HI simulated, station summary and the active escalator alert](https://raw.githubusercontent.com/mrt3d-sim/dashboard/main/docs/media/network-dark-en.png) |
+
+| Street entrance at dusk (3D view, dark) | Dashboard alert, seen in 3D (light) |
+| --- | --- |
+| ![3D view at street level at 17:55: the glass entrance A with its steps and canopy lights under an orange dusk sky](https://raw.githubusercontent.com/mrt3d-sim/viewer/main/docs/media/entrance-dusk.png) | ![3D view on the platform: Escalator 2 is out of service, it glows red under a marker and the alert says so in words](https://raw.githubusercontent.com/mrt3d-sim/viewer/main/docs/media/incident-light.png) |
 
 ## Status
 
@@ -31,6 +36,7 @@ station, with demo controls. Both read one simulated world, so they always agree
 |---|---|---|
 | 0 | Research, BRD, PRD, architecture, design system, repo skeletons | ✅ Done |
 | 1 | **Bundaran HI** (underground terminus): station, street and entrances, train interiors, time of day, dashboard with line overview | ✅ Done |
+| 1 | `auth` and `cms`: one sign-in with roles, an admin for the landing page content and for accounts | ✅ Done |
 | 2 | Dukuh Atas (interchange) | Parked |
 | 3 | Full North–South line with drill-down into stations | Parked |
 
@@ -38,7 +44,7 @@ station, with demo controls. Both read one simulated world, so they always agree
 
 ```mermaid
 flowchart TB
-  %% The order of the lines sets the layout; render after a change.
+  %% The order of the lines sets the layout; render after a change. An arrow shows which way data flows.
   AUTH["auth<br/>Rust: Axum + tonic"]
   PLAT["platform (private)<br/>contracts"]
   WEB["web<br/>Astro, static"]
@@ -51,28 +57,26 @@ flowchart TB
   MQ[("RabbitMQ")]
   ASSETS["assets<br/>scripted 3D pipeline"]
   CMS["cms<br/>Rust: Axum + Leptos"]
-  CMS -- "accounts (gRPC),<br/>public keys" --> AUTH
-  VIEW -- "reads the session" --> AUTH
-  WEB -. "links" .-> DOCS
-  CMS --- DB
+  AUTH <-- "session, public keys,<br/>accounts (gRPC)" --> CMS
+  AUTH -- "session" --> VIEW
+  CMS <--> DB
   SIM <-- "events, commands" --> MQ
   API <-- "WebSocket + REST" --> VIEW
   ASSETS -. "glTF" .-> VIEW
   CMS -- "publish: content bundle,<br/>commit via GitHub" --> WEB
-  WEB -. "links" .-> DASH
   API <-- "WebSocket + REST" --> DASH
-  API -- "public keys" --> AUTH
-  DASH -- "sign in" --> AUTH
+  AUTH -- "public keys (JWKS)" --> API
+  AUTH -- "session" --> DASH
   MQ -- "account events" --> CMS
-  PLAT -. "OpenAPI / AsyncAPI" .-> DOCS
-  WEB -. "links" .-> VIEW
-  WEB -. "links" .-> CMS
-  MQ <-- "events, commands" --> API
+  PLAT -. "OpenAPI / AsyncAPI / proto" .-> DOCS
+  MQ <-- "events, commands,<br/>account events" --> API
   DASH -. "3D deep link" .-> VIEW
-  AUTH --- DB
+  AUTH <--> DB
   AUTH -- "account events" --> MQ
-  API --- DB
+  API <--> DB
 ```
+
+Arrows show which way data flows; dotted lines are files and links. `web` also links to every app.
 
 ## Repositories
 
@@ -84,7 +88,7 @@ flowchart TB
 | [cms](https://github.com/mrt3d-sim/cms) | Rust: Axum + Leptos, PostgreSQL | Content service for the landing page: texts, navigation, footer and station facts in Indonesian and English, with drafts, checks, releases and an admin interface; publishing commits them to `web` |
 | [auth](https://github.com/mrt3d-sim/auth) | Rust: Axum + tonic, PostgreSQL | Identity service: one sign-in for the dashboard and the admin, roles and permissions, signed tokens; accounts are managed in the admin of `cms`, over gRPC |
 | [api-docs](https://github.com/mrt3d-sim/api-docs) | Astro Starlight + Scalar | REST (OpenAPI), event (AsyncAPI) and gRPC reference of `api`, `cms` and `auth`, in Indonesian and English |
-| [dashboard](https://github.com/mrt3d-sim/dashboard) | React + Vite | Ops panel: line overview, headway, platform load, facilities, alerts, demo controls |
+| [dashboard](https://github.com/mrt3d-sim/dashboard) | React + Vite | Ops panel: line overview, headway, platform load, facilities, alerts; demo controls for a signed-in operator, a recording for visitors |
 | [viewer](https://github.com/mrt3d-sim/viewer) | React + Vite + React Three Fiber | 3D station: street and entrances, trains with interiors, crowds, time of day, popups, incidents, cutaway overview |
 | [assets](https://github.com/mrt3d-sim/assets) | Headless Blender scripts + gltf-transform | Scripted station shell, Tripo3D props, Lottie splash, asset manifest |
 
@@ -115,8 +119,8 @@ GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/mrt3d-sim/assets && cd assets
 The viewer serves `../assets/dist` at `/assets` (set `ASSETS_DIR` to use another folder). Each
 repo's README and `SETUP.md` have the full setup notes.
 
-In the full stack everybody can watch. Only the apps where you can change something, the dashboard and the admin, have a
-sign-in. A visitor can play a recording in the dashboard instead, with controls of its own.
+In the full stack, watching needs no account. Only the dashboard's live controls and the content admin require sign-in.
+Visitors can play a recording in the dashboard and control its playback.
 
 ## Principles
 
@@ -127,6 +131,6 @@ sign-in. A visitor can play a recording in the dashboard instead, with controls 
 
 ## Licence
 
-Code is MIT (`LICENSE` in each repo); documentation and generated assets are CC BY 4.0
+Code is MIT (`LICENSE` in each code repo); documentation and generated assets are CC BY 4.0
 (`LICENSE-docs`). Third-party parts keep their own licence (for example the Archivo font, SIL OFL
 1.1); each repo names them. MRT Jakarta names and station names belong to their owners.
