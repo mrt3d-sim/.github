@@ -24,7 +24,7 @@ recording. Both apps read one simulated world, so they always agree.
 
 | Dashboard, station view (light) | Dashboard, all-stations view (dark) |
 | --- | --- |
-| ![Dashboard station view in light theme: 19 of 20 facilities in service, an escalator alert with the Show in 3D link, track occupancy, platform table and simulation controls](https://raw.githubusercontent.com/mrt3d-sim/dashboard/main/docs/media/station-light-en.png) | ![Dashboard all-stations view in dark theme: North–South line map with Bundaran HI simulated, station summary and the active escalator alert](https://raw.githubusercontent.com/mrt3d-sim/dashboard/main/docs/media/network-dark-en.png) |
+| ![Dashboard station view in light theme: 19 of 20 facilities in service, an escalator alert with the Show in 3D link, track occupancy and the platform table](https://raw.githubusercontent.com/mrt3d-sim/dashboard/main/docs/media/station-light-en.png) | ![Dashboard all-stations view in dark theme: North–South line map with Bundaran HI simulated, station summary and the active escalator alert](https://raw.githubusercontent.com/mrt3d-sim/dashboard/main/docs/media/network-dark-en.png) |
 
 | Street entrance at dusk (3D view, dark) | Dashboard alert, seen in 3D (light) |
 | --- | --- |
@@ -107,7 +107,7 @@ git clone https://github.com/mrt3d-sim/dashboard && cd dashboard && pnpm install
 ```
 
 Without the `assets` repo the viewer shows a placeholder scene (simple boxes). For the real station
-models, clone `assets` next to `viewer` and pull its built files (`dist/`, about 25 MB) before starting
+models, clone `assets` next to `viewer` and pull its built files (`dist/`, about 18 MB) before starting
 the viewer:
 
 ```bash
