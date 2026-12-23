@@ -8,9 +8,9 @@ Built by Dida Patria · [github.com/didapatria](https://github.com/didapatria)
 
 Product decisions, design and review are by the owner; most of the code was written with AI coding agents (Claude Code).
 
-![MRT3D Sim — simulated Bundaran HI station, 3D view](https://raw.githubusercontent.com/mrt3d-sim/viewer/main/docs/media/demo-light.gif)
+![MRT3D Sim — simulated Bundaran HI station, 3D view; the train's arrival is sped up 3x](https://raw.githubusercontent.com/mrt3d-sim/viewer/main/docs/media/demo-light.gif)
 
-*Simulation recording: a train arrives, an escalator goes out of service, and the dashboard alert leads to it in 3D.*
+*Simulation recording: a train arrives (sped up 3x), an escalator goes out of service, and the dashboard alert leads to it in 3D (real time, with cuts).*
 
 Live, no account needed:
 
@@ -35,9 +35,9 @@ station. Both read the same simulated world. A signed-in operator can control it
 - **Guided tour.** Six steps on the first visit, in the 3D view and in the dashboard.
 - **Indonesian and English, light and dark, desktop and phone.**
 
-| Floor switch | Guided tour, first steps |
+| Floor switch | Guided tour, first steps (the way to the platform is sped up 1.5x) |
 | --- | --- |
-| ![The floor switch at work: a pointer picks the street, the ticket hall, the platform and then the whole station, and the 3D view shows only that floor from above](https://raw.githubusercontent.com/mrt3d-sim/viewer/main/docs/media/floors.gif) | ![The first steps of the guided tour: a card at the street entrance, then the camera goes down to the platform where a train arrives](https://raw.githubusercontent.com/mrt3d-sim/viewer/main/docs/media/tour.gif) |
+| ![The floor switch at work: a pointer picks the street, the ticket hall, the platform and then the whole station, and the 3D view shows only that floor from above](https://raw.githubusercontent.com/mrt3d-sim/viewer/main/docs/media/floors.gif) | ![The first steps of the guided tour: a card at the street entrance, then the camera goes down to the platform where a train arrives, sped up 1.5x](https://raw.githubusercontent.com/mrt3d-sim/viewer/main/docs/media/tour.gif) |
 
 ![Dashboard and 3D view side by side at the same second of the recording: escalator 2 stops, the dashboard raises an alert, and the escalator turns red in 3D](https://raw.githubusercontent.com/mrt3d-sim/viewer/main/docs/media/same-mode.gif)
 
