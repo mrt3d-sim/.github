@@ -23,7 +23,7 @@ Live, no account needed:
 
 MRT3D Sim simulates a day at Bundaran HI station. Trains run on both platforms to the
 public timetable, crowds build up at peak hours, and escalators, lifts and incidents are tracked.
-The 3D view shows the station from the street and entrances down to the platforms and inside the
+The 3D view shows the station from the streets round it and the entrances down to the platforms and inside the
 trains, with the light following the simulated time of day. The dashboard is the control room view:
 an overview of the North–South line, then headway, platform load, facilities and alerts for the
 station. Both read the same simulated world. A signed-in operator can control it; everybody else watches.
@@ -49,14 +49,20 @@ station. Both read the same simulated world. A signed-in operator can control it
 
 | Ticket hall alone (3D view, dark) | An alert, seen in 3D (light) |
 | --- | --- |
-| ![3D view of the ticket hall alone from above in the dark theme: ticket gates, stairs and escalators, people walking](https://raw.githubusercontent.com/mrt3d-sim/viewer/main/docs/media/concourse-dark.png) | ![3D view on the platform: Escalator 2 is out of service, it glows red under a marker and the alert says so in words](https://raw.githubusercontent.com/mrt3d-sim/viewer/main/docs/media/incident-light.png) |
+| ![3D view of the ticket hall alone from above in the dark theme: ticket gates, stairs and escalators, people walking](https://raw.githubusercontent.com/mrt3d-sim/viewer/main/docs/media/concourse-dark-en.png) | ![3D view on the platform: Escalator 2 is out of service, it glows red under a marker and the alert says so in words](https://raw.githubusercontent.com/mrt3d-sim/viewer/main/docs/media/incident-light-en.png) |
+
+| The whole station (light) | Entrance A at 17:55 (dark) |
+| --- | --- |
+| ![3D view of the whole station from above in the light theme: transparent walls, the ticket hall over the platform, trains on both tracks](https://raw.githubusercontent.com/mrt3d-sim/viewer/main/docs/media/overview-light-en.png) | ![Street level at 17:55 in the dark theme: the glass entrance A with its canopy lights, a street lamp and trees under an orange dusk sky](https://raw.githubusercontent.com/mrt3d-sim/viewer/main/docs/media/entrance-dusk.png) |
+
+Streets in the 3D view: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 
 ## Numbers
 
 | 3D view, first visit | Desktop, 40 Mbit/s | Phone, throttled 4G |
 |---|---|---|
 | Ready to use after | 1.7 s (was 13.4 s) | 4.7 s (was 22.7 s) |
-| Downloaded in all | 12.5 MB (was 19.3 MB) | 9.5 MB (was 19.3 MB) |
+| Downloaded in all | 12.6 MB (was 19.3 MB) | 9.6 MB (was 19.3 MB) |
 
 "Was" is before the station was loaded in stages. Measured in December 2026 in Chrome on a MacBook Air M1 with a local server; the
 phone is a phone-sized window with a slower line and processor, not a real phone.
