@@ -169,6 +169,11 @@ Visitors can play the peak-hour recording in the dashboard and control its playb
 - Contract-first: contracts change first, consumers follow.
 - Every phase ends in something you can demo in three minutes.
 
+## Feedback
+
+Something looks wrong, or you have an idea? Write in the [discussions](https://github.com/mrt3d-sim/.github/discussions), in
+Indonesian or English. A bug with steps fits best as an issue in the repo it is about.
+
 ## Licence
 
 Code is MIT (`LICENSE` in each code repo); documentation and generated assets are CC BY 4.0
