@@ -49,7 +49,7 @@ station. Both read the same simulated world. A signed-in operator can control it
 
 | Ticket hall alone (3D view, dark) | An alert, seen in 3D (light) |
 | --- | --- |
-| ![3D view of the ticket hall alone from above in the dark theme: ticket gates, stairs and escalators, people walking](https://raw.githubusercontent.com/mrt3d-sim/viewer/main/docs/media/concourse-dark-en.png) | ![3D view on the platform: Escalator 2 is out of service, it glows red under a marker and the alert says so in words](https://raw.githubusercontent.com/mrt3d-sim/viewer/main/docs/media/incident-light-en.png) |
+| ![3D view of the ticket hall alone from above in the dark theme: ticket gates, stairs and escalators, people](https://raw.githubusercontent.com/mrt3d-sim/viewer/main/docs/media/concourse-dark-en.png) | ![3D view on the platform: Escalator 2 is out of service, it glows red under a marker and the alert says so in words](https://raw.githubusercontent.com/mrt3d-sim/viewer/main/docs/media/incident-light-en.png) |
 
 | The whole station (light) | Entrance A at 17:55 (dark) |
 | --- | --- |
