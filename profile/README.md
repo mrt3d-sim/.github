@@ -53,7 +53,7 @@ station. Both read the same simulated world. A signed-in operator can control it
 
 | The whole station (light) | Entrance A at 17:55 (dark) |
 | --- | --- |
-| ![3D view of the whole station from above in the light theme: transparent walls, the ticket hall over the platform, trains on both tracks](https://raw.githubusercontent.com/mrt3d-sim/viewer/main/docs/media/overview-light-en.png) | ![Street level at 17:55 in the dark theme: the glass entrance A with its canopy lights, a street lamp and trees under an orange dusk sky](https://raw.githubusercontent.com/mrt3d-sim/viewer/main/docs/media/entrance-dusk.png) |
+| ![3D view of the whole station from above in the light theme: transparent walls, the ticket hall over the platform, trains on both tracks](https://raw.githubusercontent.com/mrt3d-sim/viewer/main/docs/media/overview-light-en.png) | ![Street level at 17:55 in the dark theme: Entrance A with its canopy lights, people on the pavement, cars on the road and palms under an orange dusk sky](https://raw.githubusercontent.com/mrt3d-sim/viewer/main/docs/media/entrance-dusk.png) |
 
 Streets in the 3D view: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 
