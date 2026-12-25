@@ -61,8 +61,8 @@ Streets in the 3D view: © [OpenStreetMap contributors](https://www.openstreetma
 
 | 3D view, first visit | Desktop, 40 Mbit/s | Phone, throttled 4G |
 |---|---|---|
-| Ready to use after | 1.7 s (was 13.4 s) | 4.7 s (was 22.7 s) |
-| Downloaded in all | 12.6 MB (was 19.3 MB) | 9.6 MB (was 19.3 MB) |
+| Ready to use after | 1.1 s (was 13.4 s) | 3.2 s (was 22.7 s) |
+| Downloaded in all | 11.2 MB (was 19.3 MB) | 8.3 MB (was 19.3 MB) |
 
 "Was" is before the station was loaded in stages. Measured in December 2026 in Chrome on a MacBook Air M1 with a local server; the
 phone is a phone-sized window with a slower line and processor, not a real phone.
