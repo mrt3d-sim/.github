@@ -62,10 +62,11 @@ Streets in the 3D view: © [OpenStreetMap contributors](https://www.openstreetma
 | 3D view, first visit | Desktop, 40 Mbit/s | Phone, throttled 4G |
 |---|---|---|
 | Ready to use after | 1.7 s (was 13.4 s) | 4.7 s (was 22.7 s) |
-| Downloaded in all | 12.6 MB (was 19.3 MB) | 9.6 MB (was 19.3 MB) |
+| Downloaded in all | 11.2 MB (was 19.3 MB) | 8.3 MB (was 19.3 MB) |
 
-"Was" is before the station was loaded in stages. Measured in December 2026 in Chrome on a MacBook Air M1 with a local server; the
-phone is a phone-sized window with a slower line and processor, not a real phone.
+"Was" is before the station was loaded in stages. The times were measured side by side on 22 December 2026, with other programs
+running; on a quiet computer the version of 25 December is ready after 1.1 s and 3.2 s. All of it in Chrome on a MacBook Air M1 with
+a local server; the phone is a phone-sized window with a slower line and processor, not a real phone.
 
 Every push to `main` is tested on GitHub: about 8.5 minutes for `viewer`, 5 for `cms` and `auth`, 4 for `web`, and 3 or less for the
 others (December 2026). In the six repos with browser tests, a push that changes only documents skips those tests.
@@ -147,7 +148,7 @@ git clone https://github.com/mrt3d-sim/dashboard && cd dashboard && pnpm install
 ```
 
 Without the `assets` repo the viewer shows a placeholder scene (simple boxes). For the real station
-models, clone `assets` next to `viewer` and pull its built files (`dist/`, about 15.5 MB) before starting
+models, clone `assets` next to `viewer` and pull its built files (`dist/`, about 15 MB) before starting
 the viewer:
 
 ```bash
