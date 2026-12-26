@@ -71,8 +71,9 @@ running; on a quiet computer the version of 26 December is ready after 1.3 s and
 All of it in Chrome on a MacBook Air M1 with a local server; the phone is a phone-sized window with a slower line and processor, not a
 real phone.
 
-Every push to `main` is tested on GitHub: about 9 minutes for `viewer`, 10 to 13 for `cms`, 4 to 5 for `auth` and `web`, and about 3 or
-less for the others (December 2026). In the six repos with browser tests, a push that changes only documents skips those tests.
+Every push to `main` is tested on GitHub: about 9 minutes for `viewer`, 10 to 13 for `cms` (about 22 when its dependencies change), 4 to 5
+for `auth` and `web`, and about 3 or less for the others (December 2026). In the six repos with browser tests, a push that changes only
+documents skips those tests.
 
 ## Status
 
@@ -134,7 +135,7 @@ Arrows show which way data flows; dotted lines are files and links. `web` also l
 | [api-docs](https://github.com/mrt3d-sim/api-docs) | Astro Starlight + Scalar | REST (OpenAPI), event (AsyncAPI) and gRPC reference of `api`, `cms` and `auth`, in Indonesian and English |
 | [dashboard](https://github.com/mrt3d-sim/dashboard) | React + Vite | Ops panel: line overview, headway, platform load, facilities with search, alerts; demo controls for a signed-in operator, the peak-hour recording for everybody |
 | [viewer](https://github.com/mrt3d-sim/viewer) | React + Vite + React Three Fiber | 3D station: street and entrances, trains with interiors, crowds, time of day, popups, incidents, floor switch, guided tour |
-| [assets](https://github.com/mrt3d-sim/assets) | Headless Blender scripts + gltf-transform | Scripted station shell, Tripo3D props, Lottie splash, asset manifest |
+| [assets](https://github.com/mrt3d-sim/assets) | Headless Blender scripts + gltf-transform | Scripted station shell, Tripo3D props, asset manifest |
 
 `platform` is a private companion repo (members only) that holds the shared API/event contracts
 and the one-command local stack (`make up`).
