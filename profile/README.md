@@ -33,7 +33,7 @@ station. Both read the same simulated world. A signed-in operator can control it
   view and the dashboard open in real time at every hour. "See the peak hour" plays a recording of a weekday morning, 06:55 to 07:50,
   and "See real time" leads back. A chip beside the clock always says which of the two you see.
 - **Car-free Sunday.** Every Sunday from 05:30 to 10:00 the road of the 3D view belongs to walkers, runners and cyclists, as on the
-  car-free day in Jakarta, and the buses go on. The clock offers a recording of it for all other days.
+  car-free day in Jakarta, and the buses go on. The clock of the 3D view offers a recording of it on any day.
 - **Guided tour.** Six steps on the first visit, in the 3D view and in the dashboard.
 - **Indonesian and English, light and dark, desktop and phone.**
 
