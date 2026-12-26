@@ -71,8 +71,8 @@ running; on a quiet computer the version of 26 December is ready after 1.3 s and
 All of it in Chrome on a MacBook Air M1 with a local server; the phone is a phone-sized window with a slower line and processor, not a
 real phone.
 
-Every push to `main` is tested on GitHub: about 8.5 minutes for `viewer`, 5 for `cms` and `auth`, 4 for `web`, and 3 or less for the
-others (December 2026). In the six repos with browser tests, a push that changes only documents skips those tests.
+Every push to `main` is tested on GitHub: about 9 minutes for `viewer`, 10 to 13 for `cms`, 4 to 5 for `auth` and `web`, and about 3 or
+less for the others (December 2026). In the six repos with browser tests, a push that changes only documents skips those tests.
 
 ## Status
 
