@@ -29,9 +29,11 @@ an overview of the North–South line, then headway, platform load, facilities a
 station. Both read the same simulated world. A signed-in operator can control it; everybody else watches.
 
 - **Floor switch.** Street, ticket hall, platform or everything: the 3D view shows one floor at a time from above.
-- **Peak-hour recording.** The station keeps Jakarta time, so it is quiet for most of the day and closed at night. The 3D view then
-  opens on a recording of a weekday morning, 06:55 to 07:50; "See real time" leads to the station as it is now. The dashboard opens in
-  real time and has the same recording. A chip beside the clock always says which of the two you see.
+- **Real time, and a peak hour to choose.** The station keeps Jakarta time, so it is quiet for most of the day and closed at night. The 3D
+  view and the dashboard open in real time at every hour. "See the peak hour" plays a recording of a weekday morning, 06:55 to 07:50,
+  and "See real time" leads back. A chip beside the clock always says which of the two you see.
+- **Car-free Sunday.** Every Sunday from 05:30 to 10:00 the road of the 3D view belongs to walkers, runners and cyclists, as on the
+  car-free day in Jakarta, and the buses go on. The clock of the 3D view offers a recording of it on any day.
 - **Guided tour.** Six steps on the first visit, in the 3D view and in the dashboard.
 - **Indonesian and English, light and dark, desktop and phone.**
 
@@ -62,14 +64,16 @@ Streets in the 3D view: © [OpenStreetMap contributors](https://www.openstreetma
 | 3D view, first visit | Desktop, 40 Mbit/s | Phone, throttled 4G |
 |---|---|---|
 | Ready to use after | 1.7 s (was 13.4 s) | 4.7 s (was 22.7 s) |
-| Downloaded in all | 11.2 MB (was 19.3 MB) | 8.3 MB (was 19.3 MB) |
+| Downloaded in all | 10.8 MB (was 19.3 MB) | 7.8 MB (was 19.3 MB) |
 
 "Was" is before the station was loaded in stages. The times were measured side by side on 22 December 2026, with other programs
-running; on a quiet computer the version of 25 December is ready after 1.1 s and 3.2 s. All of it in Chrome on a MacBook Air M1 with
-a local server; the phone is a phone-sized window with a slower line and processor, not a real phone.
+running; on a quiet computer the version of 26 December is ready after 1.3 s and 3.3 s, with the streets complete in its first picture.
+All of it in Chrome on a MacBook Air M1 with a local server; the phone is a phone-sized window with a slower line and processor, not a
+real phone.
 
-Every push to `main` is tested on GitHub: about 8.5 minutes for `viewer`, 5 for `cms` and `auth`, 4 for `web`, and 3 or less for the
-others (December 2026). In the six repos with browser tests, a push that changes only documents skips those tests.
+Every push to `main` is tested on GitHub: about 9 minutes for `viewer`, 10 to 13 for `cms` (about 22 when its dependencies change), 4 to 5
+for `auth` and `web`, and about 3 or less for the others (December 2026). In the six repos with browser tests, a push that changes only
+documents skips those tests.
 
 ## Status
 
@@ -131,7 +135,7 @@ Arrows show which way data flows; dotted lines are files and links. `web` also l
 | [api-docs](https://github.com/mrt3d-sim/api-docs) | Astro Starlight + Scalar | REST (OpenAPI), event (AsyncAPI) and gRPC reference of `api`, `cms` and `auth`, in Indonesian and English |
 | [dashboard](https://github.com/mrt3d-sim/dashboard) | React + Vite | Ops panel: line overview, headway, platform load, facilities with search, alerts; demo controls for a signed-in operator, the peak-hour recording for everybody |
 | [viewer](https://github.com/mrt3d-sim/viewer) | React + Vite + React Three Fiber | 3D station: street and entrances, trains with interiors, crowds, time of day, popups, incidents, floor switch, guided tour |
-| [assets](https://github.com/mrt3d-sim/assets) | Headless Blender scripts + gltf-transform | Scripted station shell, Tripo3D props, Lottie splash, asset manifest |
+| [assets](https://github.com/mrt3d-sim/assets) | Headless Blender scripts + gltf-transform | Scripted station shell, Tripo3D props, asset manifest |
 
 `platform` is a private companion repo (members only) that holds the shared API/event contracts
 and the one-command local stack (`make up`).
