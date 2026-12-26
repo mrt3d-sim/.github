@@ -29,9 +29,11 @@ an overview of the North–South line, then headway, platform load, facilities a
 station. Both read the same simulated world. A signed-in operator can control it; everybody else watches.
 
 - **Floor switch.** Street, ticket hall, platform or everything: the 3D view shows one floor at a time from above.
-- **Peak-hour recording.** The station keeps Jakarta time, so it is quiet for most of the day and closed at night. The 3D view then
-  opens on a recording of a weekday morning, 06:55 to 07:50; "See real time" leads to the station as it is now. The dashboard opens in
-  real time and has the same recording. A chip beside the clock always says which of the two you see.
+- **Real time, and a peak hour to choose.** The station keeps Jakarta time, so it is quiet for most of the day and closed at night. The 3D
+  view and the dashboard open in real time at every hour. "See the peak hour" plays a recording of a weekday morning, 06:55 to 07:50,
+  and "See real time" leads back. A chip beside the clock always says which of the two you see.
+- **Car-free Sunday.** Every Sunday from 05:30 to 10:00 the road of the 3D view belongs to walkers, runners and cyclists, as on the
+  car-free day in Jakarta, and the buses go on. The clock offers a recording of it for all other days.
 - **Guided tour.** Six steps on the first visit, in the 3D view and in the dashboard.
 - **Indonesian and English, light and dark, desktop and phone.**
 
